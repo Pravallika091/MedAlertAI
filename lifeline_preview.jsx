@@ -282,10 +282,12 @@ const _sCooldown = {};  // SOS cooldown per patient (30 sec)
 // Convert any Indian number format → E.164 (+91XXXXXXXXXX)
 function toE164(num) {
   if (!num) return null;
-  const c = num.replace(/[\s\-()]/g, "");
-  if (c.startsWith("+91") && c.length === 13) return c;
-  if (c.startsWith("91")  && c.length === 12) return "+" + c;
+  const c = String(num).replace(/[\s\-()]/g, "");
+  if (c.startsWith("+") && /^\+\d{8,15}$/.test(c)) return c;
+  if (c.startsWith("91") && c.length === 12 && /^\d+$/.test(c)) return "+" + c;
   if (c.length === 10 && /^[6-9]\d{9}$/.test(c)) return "+91" + c;
+  if (c.length === 11 && c.startsWith("1") && /^\d{11}$/.test(c)) return "+" + c;
+  if (c.length === 10 && /^\d{10}$/.test(c)) return "+1" + c;
   return null;
 }
 
@@ -656,7 +658,7 @@ return(
 <div className="page">
 
 <div className="logo" style={{fontSize:36,textAlign:"center"}}>
-Lifeline<span>SOS</span>
+MedAlert AI
 </div>
 
 
@@ -885,7 +887,7 @@ return(
 
 <div className="logo"
 style={{fontSize:36,textAlign:"center"}}>
-Lifeline<span>SOS</span>
+MedAlert AI
 </div>
 
 <input
@@ -1035,7 +1037,7 @@ u.ec?.[0]?.phone || null
       <div className="hdr">
         <div style={{display:"flex",alignItems:"center",gap:10}}>
           <div style={{width:34,height:34,borderRadius:10,background:"linear-gradient(135deg,"+R+",#7209b7)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:12,fontWeight:900,color:"#fff"}}>{ini}</div>
-          <div><div className="logo">Lifeline<span>SOS</span></div><div style={{fontSize:8,color:"rgba(255,255,255,.5)",fontWeight:700,textTransform:"uppercase",letterSpacing:"1px"}}>Patient Portal</div></div>
+          <div><div className="logo">MedAlert AI</div><div style={{fontSize:8,color:"rgba(255,255,255,.5)",fontWeight:700,textTransform:"uppercase",letterSpacing:"1px"}}>Patient Portal</div></div>
         </div>
         <div style={{display:"flex",gap:8,alignItems:"center"}}>
           {isCrit && <span style={{fontSize:18,animation:"pulse .8s infinite"}}>🚨</span>}
@@ -1711,7 +1713,7 @@ function DocApp({u, logout, toast}) {
       <div style={{background:"linear-gradient(135deg,#0d0d1a,#1a0a1a)",borderBottom:"1px solid rgba(255,255,255,.08)",flexShrink:0}}>
         <div style={{padding:"12px 18px",display:"flex",justifyContent:"space-between",alignItems:"center"}}>
           <div>
-            <div style={{fontWeight:900,fontSize:15,color:"#fff"}}>Medical Command</div>
+            <div style={{fontWeight:900,fontSize:15,color:"#fff"}}>MedAlert AI</div>
             <div style={{fontSize:8,color:"rgba(255,255,255,.35)",fontWeight:700,textTransform:"uppercase",letterSpacing:"1px",marginTop:1}}>Dr. {u.name} · {u.specialization || "General"}</div>
           </div>
           <button onClick={logout} style={{width:30,height:30,borderRadius:8,background:"rgba(255,255,255,.08)",border:"none",cursor:"pointer",color:"rgba(255,255,255,.5)",fontSize:13}}>←</button>

@@ -67,7 +67,7 @@ const twilioNumber = (
   process.env.TWILIO_FROM_NUMBER ||
   process.env.TWILIO_FROM ||
   ""
-).trim();
+).trim().replace(/[\s\-()]/g, "");
 
 const port = process.env.PORT || 3000;
 
